@@ -12,8 +12,9 @@ The system MUST execute a Firebase Cloud Function on a daily schedule to sync pu
 **Acceptance Criteria:**
 - Cloud Function is configured with `onSchedule` trigger
 - Schedule is set to run daily at 2:00 AM UTC
-- Function is allocated 256MB of memory
-- Function timeout is set to 540 seconds (9 minutes)
+- Function is allocated 512MiB of memory
+- Function timeout is set to 600 seconds (10 minutes)
+- Function has `maxInstances: 1` and `concurrency: 1` to prevent scale-out and concurrent executions
 - Function deploys successfully to Firebase
 - Cloud Scheduler triggers function at scheduled time
 - Function execution is logged to Cloud Logging
@@ -754,9 +755,9 @@ The system MUST provide a Firebase Callable Function that allows authorized admi
 **Acceptance Criteria:**
 - Function is exposed as `syncPubsOnDemand` using Firebase `onCall` trigger
 - Function is deployed to the same region as scheduled sync (europe-west2)
-- Function has the same memory allocation as scheduled sync (256MiB)
+- Function has the same memory allocation as scheduled sync (512MiB)
 - **[MODIFIED]** Function has a timeout of 600 seconds (10 minutes) that is properly enforced
-- **[ADDED]** Function configuration includes `maxInstances: 1` to prevent concurrent execution issues
+- **[ADDED]** Function configuration includes `maxInstances: 1` and `concurrency: 1` to prevent scale-out and concurrent execution issues
 - **[ADDED]** Function runtime options are correctly configured for Firebase Functions v2 API
 - Function requires authentication (caller must be signed in with Firebase Auth)
 - Function execution is logged with caller UID, parameters, and execution duration
@@ -766,7 +767,7 @@ The system MUST provide a Firebase Callable Function that allows authorized admi
 - Deployment includes the function in Firebase Functions export
 
 **Changes:**
-- Added: `maxInstances: 1` configuration requirement
+- Added: `maxInstances: 1` and `concurrency: 1` configuration requirement
 - Added: Runtime options validation
 - Added: Execution duration logging
 - Clarified: Timeout must be enforced correctly for long operations

@@ -34,9 +34,10 @@ interface SyncResponse {
 export const syncPubsOnDemand = onCall(
   {
     region: 'europe-west2',
-    memory: '256MiB',
+    memory: '512MiB',
     timeoutSeconds: 600,
     maxInstances: 1,
+    concurrency: 1,
   },
   async (request): Promise<SyncResponse> => {
     const { auth, data } = request;
