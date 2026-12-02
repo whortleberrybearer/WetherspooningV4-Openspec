@@ -515,9 +515,11 @@ export const scheduledSyncPubs = onSchedule(
   {
     schedule: 'every day 23:00',
     timeZone: 'UTC',
-    memory: '256MiB',
+    memory: '512MiB',
     timeoutSeconds: 600,
     region: 'europe-west2',
+    maxInstances: 1,
+    concurrency: 1,
   },
   async (event) => {
     const now = new Date();
